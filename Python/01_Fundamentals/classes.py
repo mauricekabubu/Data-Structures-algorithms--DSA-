@@ -468,6 +468,307 @@ s1.printname()
 class Student(Person):
     def __init__(self, name, age):
         Person.__init__(self, name, age)
+        
+s1 = Student("Kim",34)
+s1.printname()
+
+# Use the super() Function
+# Python also has a super() function that will make the child class inherit all the methods and properties from its parent:
+class Student(Person):
+    def __init__(self, name, age, year):
+        super().__init__(name, age)
+        self.graduationyear = year
+        
+    def welcome(self):
+        print("Welcome", self.name, self.age, "to the class of", self.graduationyear)
+        
+s1 = Student("Nimrod", 35, 2023)
+s1.printname()
+s1.welcome()
+
+## Python Polymorphism
+# Class Polymorphism
+class Car:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+    
+    def move(self):
+        print("Drive!")
+    
+class Boat:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+    
+    def move(self):
+        print("Sail!")
+
+class Plane:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+        
+    def move(self):
+        print("Fly!")
+        
+car1 = Car("Ford", "Mustang")       #Create a Car object
+boat1 = Boat("Ibiza", "Touring 20") #Create a Boat object
+plane1 = Plane("Boeing", "747")     #Create a Plane object
+
+for x in (car1, boat1, plane1):
+    x.move()
+    
+# Inheritance Class Polymorphism
+class Vehicle:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+    
+    def move(self):
+        print("Move!")
+
+class Car(Vehicle):
+    pass
+
+class Boat(Vehicle):
+    def move(self):
+        print("Sail!")
+    
+class Plane(Vehicle):
+    def move(self):
+        print("Fly!")
+
+car1 = Car("Ford", "Mustang")       #Create a Car object
+boat1 = Boat("Ibiza", "Touring 20") #Create a Boat object
+plane1 = Plane("Boeing", "747")     #Create a Plane object
+
+for x in (car1, boat1, plane1):
+    print(x.brand)
+    print(x.model)
+    x.move()
+    
+## Python Encapsulation
+## Encapsulation is about protecting data inside a class.
+# Create a private class property named __age:
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.__age = age # Private propety
+    
+p1 = Person("Emil", 23)
+print(p1.name)
+try:
+    print(p1.__age) # will cause an AttributeError: 'Person' object has no attribute '__age'
+except AttributeError as e:
+    print(f"{str(e)}")
+
+## Get Private Property Value
+# To access a private property, you can create a getter method:
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.__age = age
+    
+    def get_age(self):
+        return self.__age
+    
+p1 = Person("Tim",14)
+print(p1.name)
+# Accessing a private property use getter method
+print(p1.get_age())
+
+# Set Private Property Value
+# Use a setter method to change a private property
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.__age = age
+        
+    def get_age(self):
+        return self.__age
+    
+    def set_age(self, age):
+        if age > 0:
+            self.__age = age
+            
+        else:
+            print("age must be a positive")
+
+p1 = Person("Chris",23)
+print(p1.get_age())
+
+p1.set_age(26)
+print(p1.get_age())    
+
+## Encapsulation
+# Use encapsulation to protect and validate data
+class Student:
+    def __init__(self, name):
+        self.name = name
+        self.__grade = 0
+        
+    def set_grade(self, grade):
+        if 0 <= grade or grade>=100:
+            self.__grade = grade 
+        else: 
+            print("Grade must be between 0 and 100.")
+    
+    def get_grade(self):
+        return self.__grade
+    
+    def get_status(self):
+        if self.__grade >=60:
+            print("Passed!")
+        else:
+            print("Failed!")
+            
+s1 = Student("Mary")
+s1.set_grade(77)
+print(s1.get_grade())
+print(s1.get_status())
+
+## Protected Properties
+# Create a protected property
+class Person:
+    def __init__(self, name, salary):
+        self.name = name
+        self.__salary = salary
+        
+p1 = Person("Abel", 5500)
+print(p1.name)
+
+try:
+    print(p1.__salary) # Can access, but shouldn't
+except AttributeError as e:
+    print(f"Can access, but shouldn't it's a protected private property\n{str(e)}")
+
+# Private Methods
+# You can also make methods private using the double underscore prefix
+# Create a private method
+class Calculator:
+    def __init__(self):
+        self.result = 0
+        
+    def __validate(self, num):
+        if not isinstance(num, (float,int)):
+            return False
+        return True
+    
+    def add(self, num):
+        if self.__validate(num):
+            self.result+=num
+        else:
+            print("Invalid number")
+            
+calc = Calculator()
+calc.add(10)
+calc.add(5)
+print(calc.result)
+# calc.__validate(5) # This would cause an error
+
+# Name Mangling
+# Name mangling is how Python implements private properties and methods.
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.__age = age
+        
+p1 = Person("Emil", 30)
+
+# This is how Python mangles the name:
+print(p1._Person__age) # Not recommended!
+
+## Python Inner Classes
+# An inner class is a class defined inside another class. The inner class can access the properties and methods of the outer class.
+# Inner classes are useful for grouping classes that are only used in one place, making your code more organized.
+# Create an inner class:
+class Outer:
+    def __init__(self):
+        self.name = "Outer Class"
+        
+    class Inner:
+        def __init__(self):
+            self.name = "Inner Class"
+            
+        def display(self):
+            print("This is the inner class")
+
+outer = Outer()
+print(outer.name)
+# Accessing Inner Class from the Outside
+# To access the inner class, create an object of the outer class, and then create an object of the inner class
+inner = outer.Inner()
+inner.display()
+
+
+# Accessing Outer Class from Inner Class
+class Outer:
+    def __init__(self):
+        self.name = "Outer Class"
+        
+    class Inner:
+        def __init__(self, outer):
+            self.outer = outer
+        
+        def display(self):
+            print(f"Outer class name: {self.outer.name}")
+
+outer = Outer()
+inner = outer.Inner(outer)
+inner.display()
+
+
+# Inner classes are useful for creating helper classes that are only used within the context of the outer class:
+# Use an inner class to represent a car's engine:
+class Car:
+    def __init__(self, brand, model):
+        self.brand = brand 
+        self.model = model
+        self.engine = self.Engine()
+    
+    class Engine:
+        def __init__(self):
+            self.status = "Off"
+        
+        def start(self):
+            self.status = "Running"
+            print("Engine Started!")
+            
+        def stop(self):
+            self.status = "Off"
+            print("Engine Stopped!")
+    
+    def drive(self):
+        if self.engine.status == "Running":
+            print(f"Driving the {self.brand} {self.model}")
+        else:
+            print("Start the engine first!")
+        
+car = Car("Toyota", "Corolla")
+car.drive()
+car.engine.start()
+car.drive()
+
+# Multiple Inner Classes
+class Computer:
+    def __init__(self):
+        self.cpu = self.CPU()
+        self.ram = self.RAM()
+    
+    class CPU:
+        def process(self):
+            print("Processing data...")
+        
+    class RAM:
+        def store(self):
+            print("Storing data...")
+
+computer = Computer()
+computer.cpu.process()
+computer.ram.store()
+            
+        
 
 # List of Magic Methods
 # This tutorial covers the following magic methods. Click a method to see a full lesson with examples:
