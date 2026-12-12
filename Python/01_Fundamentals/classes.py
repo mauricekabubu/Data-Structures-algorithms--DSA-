@@ -766,8 +766,7 @@ class Computer:
 
 computer = Computer()
 computer.cpu.process()
-computer.ram.store()
-            
+computer.ram.store()         
         
 
 # List of Magic Methods
