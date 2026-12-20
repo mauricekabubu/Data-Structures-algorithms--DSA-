@@ -40,3 +40,5 @@ def preOrderTraversal(node):
     print(node.data, end=", ")
     preOrderTraversal(node.left)
     preOrderTraversal(node.right)
+    
+    
