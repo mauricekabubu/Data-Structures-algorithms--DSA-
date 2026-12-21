@@ -18,7 +18,7 @@ def linearSearch(arr, targetVal):
 mylist = [3, 7, 2, 9, 5, 1, 8, 4, 6]
 x = 4
 
-result = linearSearch(mylist,x) # mylist --> parameter arr and x --> parameter targetVal
+result = linearSearch(mylist,x) # argument mylist == parameter arr and argument x == parameter targetVal
 
 if result != -1:
     print(f"Found at index: {result}")
