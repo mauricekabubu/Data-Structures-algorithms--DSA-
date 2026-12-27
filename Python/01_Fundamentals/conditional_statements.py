@@ -200,3 +200,85 @@ username = ""
 display_name = username if username else "Guest"
 
 print(f"Welcome, {display_name}")
+
+## The and Operator
+# Test if a is greater than b, AND if c is greater than a:
+a = 200
+b = 45
+c = 300
+
+if a > b and c > a:
+    print("Both conditionals are True")
+    
+## The or Operator
+# Test if a is greater than b, OR if a is greater than c
+a = 200
+b = 45
+c = 800
+
+if a > b or a > c:
+    print("At least one of the conditions is true")
+    
+
+## The not Operator
+# Test if a is NOT greater than b:
+a = 20
+b = 680
+if not a > b:
+    print("a is not greater than b")
+    
+## Combining Multiple Operators
+# Combining and, or, and not:
+age = 25
+is_student = False
+has_discount_code = True
+
+if (age < 18 or age > 65) and not is_student or has_discount_code:
+    print("Discount applies")
+    
+  
+
+# Truth Tables
+# Understanding how logical operators work with different values:
+
+# and Operator Truth Table
+# Condition 1	Condition 2	Result
+# True	True	True
+# True	False	False
+# False	True	False
+# False	False	False
+# or Operator Truth Table
+# Condition 1	Condition 2	Result
+# True	True	True
+# True	False	True
+# False	True	True
+# False	False	False
+
+
+# Using Parentheses for Clarity
+# Using parentheses for complex conditions:
+temperature = 25
+is_raining = False
+is_weekend = True   
+
+if (temperature > 20 and not is_raining) or is_weekend:
+    print("Great day for outdoor activities")
+    
+# User authentication check:
+username = "Sammy"
+password = "Secret123"
+is_verified = True
+
+if username and password and is_verified:
+    print("Login successful")
+else:
+    print("Login failed")
+    
+# Range checking with logical operators:
+score = 76
+
+if score>=0 and score<=100:
+    print("Valid score")
+else:
+    print("Invalid score")
+    
