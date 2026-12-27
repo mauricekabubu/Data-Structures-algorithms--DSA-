@@ -26,4 +26,22 @@ print(list(range(5)))
 print(list(range(1, 6)))
 print(list(range(5, 20, 3)))
 
+print("\n")
+# Slicing Ranges
+# Extract a subsequence from a range:
+r = range(10)
+print(r[2])
+print(r[:3])
+
+# Membership Testing
+# Test if the numbers 6 and 7 are present in a range:
+r = range(0, 10, 2)
+print(6 in r)
+print(7 in r)
+
+print("\n")
+# Length: Ranges support the len() function to get the number of elements in the range.
+# Get the length of a range:
+r = range(0, 10, 2)
+print(len(r))
 
