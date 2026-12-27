@@ -374,3 +374,40 @@ elif score >= 80:
 else:
     print("C grade or below!")
 
+# Python Pass Statement
+# The pass statement
+a = 33
+b = 200
+
+if b > a:
+    pass
+
+# Placeholder for future implementation:
+age = 20
+
+if age < 18:
+    pass # TODO: Add underage logic later
+
+else:
+    print("Access granted!")
+    
+
+# pass with Multiple Conditions
+value = 50
+
+if value < 0:
+    print("Negative value")
+
+elif value == 0:
+    pass # Zero case - no action needed
+
+else:
+    print("Positive value")
+    
+# pass in Other Contexts
+# pass using functions
+def calculate_discount(price):
+    pass # TODO: Implement discount logic
+
+# Function exists but doesn't do anything yet
+
