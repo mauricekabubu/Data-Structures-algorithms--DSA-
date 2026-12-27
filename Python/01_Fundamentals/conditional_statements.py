@@ -341,3 +341,36 @@ is_sunny = True
 if temperature > 20 and is_sunny:
     print("Perfect beach weather!")
     
+# Login validation with nested checks:
+username = "Mark"
+password = "Python123"
+is_active = True
+
+if username:
+    if password:
+        if is_active:
+            print("Login successful")
+        else:
+            print("Account is not active!")
+    else:
+        print("password is required!")
+    
+else:
+    print("Username is required!")
+    
+# Grade calculation with nested logic:
+score = 85
+extra_credit = 5
+
+if score >= 90:
+    if extra_credit > 0:
+        print("A+ grade")
+    else:
+        print("A grade")
+
+elif score >= 80:
+    print("B grade")
+
+else:
+    print("C grade or below!")
+
