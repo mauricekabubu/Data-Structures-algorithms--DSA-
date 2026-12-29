@@ -28,3 +28,10 @@ Note: the "w" method will overwrite the entire file.
 "x" - Create - will create a file, returns an error if the file exists
 "a" - Append - will create a file if the specified file does not exists
 "w" - Write - will create a file if the specified file does not exists
+
+*** Python Delete File ***
+- Delete a File
+To delete a file, you must import the OS module, and run its os.remove() function:
+
+Delete Folder
+To delete an entire folder, use the os.rmdir() method:
