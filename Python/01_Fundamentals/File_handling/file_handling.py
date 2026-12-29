@@ -82,8 +82,38 @@ print("\n")
 # Create a new file called "myfile.txt":
 try:
     f = open("myfile.txt", "x")
-    print(f"{f.read()} has been created!")
+    print("file has been created!")
 except FileExistsError as fe:
     print(f"{str(fe)}")
     
+print("\n")
     
+## Python Delete File
+# To delete a file, you must import the OS module, and run its os.remove() function:
+# Remove the file "demofile.txt":
+import os
+os.remove("myfile.txt")
+
+# Check if File exist:
+# To avoid getting an error, you might want to check if the file exists before you try to delete it:
+# Check if file exists, then delete it:
+import os
+if os.path.exists("myfile.txt"):
+    os.remove("myfile.txt")
+else:
+    print("The file does not exist")
+
+print("\n")  
+
+# Delete Folder
+# To delete an entire folder, use the os.rmdir() method:
+# Remove the folder "myfolder":
+import os
+try:
+    os.rmdir("myfolder")
+    raise PermissionError 
+except FileNotFoundError as f:
+    print(f"{str(f)}")
+    
+    
+   
