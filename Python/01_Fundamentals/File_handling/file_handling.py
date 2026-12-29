@@ -51,4 +51,39 @@ with open("demofile.txt") as f:
 with open("demofile.txt") as f:
     for x in f:
         print(x)
-        
+
+print("\n")
+## Python File Write
+# Write to an Existing File
+# To write to an existing file, you must add a parameter to the open() function:
+# "a" - Append - will append to the end of the file
+# "w" - Write - will overwrite any existing content
+# Open the file "demofile.txt" and append content to the file:
+with open("demofile.txt","a") as f:
+    f.write("Now the file has more content.")
+
+# open and read file after the appending:
+with open("demofile.txt") as f:
+    print(f.read())
+
+print("\n")
+# Overwrite Existing Content
+# To overwrite the existing content to the file, use the w parameter:
+# Open the file "demofile.txt" and overwrite the content
+with open("demofile.txt","w") as f:
+    f.write("Woops! i have deleted the content.")
+    
+# open and read the file after overwriting
+with open("demofile.txt") as f:
+    print(f.read())
+
+print("\n")
+
+# Create a new file called "myfile.txt":
+try:
+    f = open("myfile.txt", "x")
+    print(f"{f.read()} has been created!")
+except FileExistsError as fe:
+    print(f"{str(fe)}")
+    
+    
