@@ -97,3 +97,4 @@ print(txt.format(age, name, city, occupation))
 txt = "I have a {carname}, it is a {model} from {year}."
 print(txt.format(carname = "BMW", model="M series", year=2020))
 
+# End of PYTHON STRING FORMATTING
